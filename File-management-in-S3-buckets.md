@@ -53,3 +53,9 @@ Different classes of objects we want in S3. Dividing into different categories d
 
 Any other categories/types of S3 files?  Not that I'm thinking of now!
 
+## S3 Dev Mode
+
+The app has mode for using S3 in development, where it puts _all_ files in a shared S3 dev bucket. This is triggered by env `storage_mode: dev_s3`, which is default in dev. 
+
+It will use the bucket in env `s3_dev_bucket` (default `scih-uploads-dev`), and put a given dev apps files in a segregated prefix by default created by the username and hostname where the app is running, but can be set with env `s3_dev_prefix`. 
+
