@@ -3,14 +3,17 @@ At the moment just discussion notes from Nov 2018
 Different classes of objects we want in S3. Dividing into different categories depending on access control; lifecycle management; and/or CORS setting differences. I may be missing some, hopefully not, but others categories may come up as we develop! 
 
 1. "Originals", ingested files
-* Do not need to have public ACL, we will use signed URLs
-* May have special backup and/or lifecycle needs, as the most valuable assets we have, that can't be replaced/derived
-  * Here I think the question is if we want to take a smaller number of more reliable backups or a larger number of backups with a slightly lower degree of reliability.
+* No public ACLs, S3 policies preventing
+* local_env key: s3_bucket_originals
+  * staging bucket: scihi-kithe-stage-originals
+* special backup/lifecycle treatment (documented (in text or code) where?)
 
 2. "Ordinary" derivatives
-* Also do not need to have public ACL, we will use signed URLs
-* Can be re-generated at any time, loss would at most be temporary, so backup needs are minimal
-  * Their lack does mean we'd have a site issue while we regenerate them, so the time to regeneration needs to be considered to the cost of backup.
+* DO have public acls right now, we'd need to do more app work to keep them private
+* local_env key: s3_bucket_derivatives
+  * staging bucket: scihi-kithe-stage-derivatives
+* Can be re-generated at any time, loss would at most be temporary (although can take a while to regenerate)
+* backup details: TBD
 
 3. DZI files
 * **DO** Need to have public S3 acls, as we still haven't figured out any good access controls that work with out setup
@@ -23,9 +26,11 @@ Different classes of objects we want in S3. Dividing into different categories d
 * We treat these as 'cache', don't actually want to hold onto them forever, so _also_ need lifecycle rules to delete files that haven't been accessed in X days
 
 5. "Uploads"
+* No public ACLs, S3 policies preventing
 * Uploaded **from a browser _directly_ to an S3 bucket**. Correspond to the "uploaded files" location in sufia, but in new app this doesn't need to be mounted block storage, it can be all S3. 
 * Don't need to be backed up at all. 
-* Not public acl
+* local_env key: s3_bucket_uploads
+  * staging bucket: scihi-kithe-stage-uploads
 * DO need life cycle rules to purge files older than X days. That app can't manage to clean up after itself in all cases no matter what, as files can be abandoned by a browser mid-process with no way for app to know next ingest step won't be taken.
 * Does need special CORS settings 
 
