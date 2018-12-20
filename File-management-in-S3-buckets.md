@@ -1,3 +1,14 @@
+# Note on limits to access control!!
+
+All our _derivatives_ are currently stored on S3 with _public access control_, even if the object is not marked public in the app. To access someone would need to guess a non-obvious URL, but _this is not actually protection from all but the most casual interest_. 
+
+Rather, we have just decided that none of our materials are particular sensitive/confidential, non-public materials are mostly just those that haven't been finalized yet. So we have not prioritized the extra app dev time to ensure derivatives are protected on S3. (The trick is mostly around making things with cacheable URLs, yet protected on S3). We may do so in the future as priorities and materials change. 
+
+The _originals_ are secure in S3, and only available via a signed URL delivered by the app to an authorized user, because that was easier to do without caching or other performance concerns. 
+
+# Our env/config system
+
+References to "env" or "config" variables are to keys controlled by ScihistDigicoll::Env, which allows setting via a `./config/local_env.yml` file (set on our AWS machines by ansible) as lowercase, or on a dev machine in `./config/local_env_development.yml`, or in shell `ENV` as uppercase. 
 
 # Asset Categories
 
