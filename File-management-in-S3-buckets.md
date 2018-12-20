@@ -1,6 +1,6 @@
 # Note on limits to access control!!
 
-All our _derivatives_ are currently stored on S3 with _public access control_, even if the object is not marked public in the app. To access someone would need to guess a non-obvious URL, but _this is not actually protection from all but the most casual interest_. 
+All our _derivatives_ are currently stored on S3 with _public access control_, even if the object is not marked public in the app. To access someone would need to guess a non-obvious URL, but _this is not to be considered protection from all but the most casual interest_. 
 
 Rather, we have just decided that none of our materials are particular sensitive/confidential, non-public materials are mostly just those that haven't been finalized yet. So we have not prioritized the extra app dev time to ensure derivatives are protected on S3. (The trick is mostly around making things with cacheable URLs, yet protected on S3). We may do so in the future as priorities and materials change. 
 
