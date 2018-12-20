@@ -1,4 +1,5 @@
-At the moment just discussion notes from Nov 2018
+
+# Asset Categories
 
 Different classes of objects we want in S3. Dividing into different categories depending on access control; lifecycle management; and/or CORS setting differences. I may be missing some, hopefully not, but others categories may come up as we develop! 
 
@@ -32,19 +33,19 @@ Different classes of objects we want in S3. Dividing into different categories d
   * bucket_name: scih-uploads
 
 
-# Planned, not yet in app
+## Planned, not yet in app
 
-## DZI files
+### DZI files
 * **DO** Need to have public S3 acls, as we still haven't figured out any good access controls that work with out setup
 * Are otherwise derivatives where backups not important
   * See the note about regeneration time in derivatives 
 
-## on-demand multi-page derivatives (PDF, zip)
+### on-demand multi-page derivatives (PDF, zip)
 * Don't need public acl
 * Can be re-generated at any time, in fact our front-end code will _automatically_ re-generate on demand
 * We treat these as 'cache', don't actually want to hold onto them forever, so _also_ need lifecycle rules to delete files that haven't been accessed in X days
 
-##  Generated google sitemap
+###  Generated google sitemap
 * Currently on S3 just cause, why not, avoids the need for other persistent file system (that can be served by web)
 * Does't need to be backed up at all, doesn't need any lifecycle management
 * public ACL
