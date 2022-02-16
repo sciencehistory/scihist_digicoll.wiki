@@ -1,3 +1,5 @@
+(Historical, from original implementation)
+
 # Note on limits to access control!!
 
 All our _derivatives_ are currently stored on S3 with _public access control_, even if the object is not marked public in the app. To access someone would need to guess a non-obvious URL, but _this is not to be considered protection from all but the most casual interest_. 
